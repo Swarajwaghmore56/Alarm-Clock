@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Alarm Clock</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #222;
+            color: white;
+        }
+
+        .clock-container {
+            margin-top: 100px;
+            background: #333;
+            padding: 30px;
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 40px;
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 10px;
+            font-size: 16px;
+        }
+
+        button {
+            background: #00bcd4;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0097a7;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="clock-container">
+        <h1 id="clock">00:00:00</h1>
+
+        <input type="time" id="alarmTime">
+        <br>
+        <button onclick="setAlarm()">Set Alarm</button>
+
+        <p id="status"></p>
+    </div>
+
+    <script>
+        let alarmTime = null;
+
+        // Show live time
+        function updateClock() {
+            let now = new Date();
+            let timeString = now.toLocaleTimeString();
+            document.getElementById("clock").innerText = timeString;
+
+            // Check alarm
+            if (alarmTime === timeString) {
+                alert("⏰ Alarm Ringing!");
+            }
+        }
+
+        setInterval(updateClock, 1000);
+
+        // Set alarm
+        function setAlarm() {
+            let input = document.getElementById("alarmTime").value;
+
+            if (!input) {
+                alert("Please select a time!");
+                return;
+            }
+
+            // Convert to full time format (HH:MM:SS)
+            let [hours, minutes] = input.split(":");
+            let now = new Date();
+            now.setHours(hours, minutes, 0);
+
+            alarmTime = now.toLocaleTimeString();
+
+            document.getElementById("status").innerText =
+                "Alarm set for " + alarmTime;
+        }
+    </script>
+
+</body>
+</html>
